@@ -61,7 +61,7 @@ My solution is not so bad, but it is more computationally expensive than the sug
   (if (zero? x) rev
     (let*-values ([(p10) (expt 10 pl)]
                   [(q r) (quotient/remainder x p10)])
-      (reverse-int (- x (* q p10)) (- pl 1) (+ pr 1) (+ rev (* q (expt 10 pr)))))))
+      (reverse-int (- x (* q p10)) (sub1 pl) (add1 pr) (+ rev (* q (expt 10 pr)))))))
 
 (define/contract (reverse x)
   (-> exact-integer? exact-integer?)
