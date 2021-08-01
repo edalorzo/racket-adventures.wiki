@@ -20,7 +20,7 @@ The problem with my solution here is that it wouldn't eagerly detect any overflo
 (define/contract (reverse x)
   (-> exact-integer? exact-integer?)
   (let* ([reverse-int (compose string->number list->string rb:reverse string->list ~a abs)]
-          [answer (reverse-int x)])
+         [answer (reverse-int x)])
     (if (overflow? answer) 0 
       (if (>= x 0) answer (- answer)))))
 ```
